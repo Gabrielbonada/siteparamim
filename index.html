@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>200 Dias de Nós 🎀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════
+   VARIABLES & RESET
+═══════════════════════════════════════════ */
+:root {
+  --pink:       #FF6B9D;
+  --pink-deep:  #e0185a;
+  --pink-light: #FFB3CC;
+  --pink-pale:  #FFF0F6;
+  --red:        #C8193A;
+  --cream:      #FFFAF9;
+  --gold:       #F5B942;
+  --text:       #3D1C2B;
+  --soft:       #906070;
+  --white:      #FFFFFF;
+  --sp:         rgba(255,107,157,.18);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ═══════════════════════════════════════════
+   PRELOADER
+═══════════════════════════════════════════ */
+#preloader{
+  position:fixed;inset:0;
+  background:linear-gradient(160deg,#FFD6E7 0%,#FFF0F6 45%,#FFD6E7 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:9999;
+  transition:opacity .9s ease, visibility .9s ease;
+}
+#preloader.out{opacity:0;visibility:hidden;pointer-events:none}
+
+#pre-bows{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pf{
+  position:absolute;top:-50px;
+  opacity:0;
+  animation:preRise linear infinite;
+}
+@keyframes preRise{
+  0%  {transform:translateY(0) rotate(0);opacity:0}
+  8%  {opacity:.7}
+  92% {opacity:.5}
+  100%{transform:translateY(110vh) rotate(540deg);opacity:0}
+}
+
+#hhheart{
+  width:clamp(150px,38vw,210px);
+  height:auto;
+  overflow:visible;
+  filter:drop-shadow(0 10px 28px rgba(200,25,58,.28));
+}
+
+.pre-label{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(1.1rem,4vw,1.45rem);
+  color:var(--pink-deep);
+  margin-top:28px;letter-spacing:.04em;
+  opacity:0;animation:fadeUp .6s 2.2s forwards;
+}
+.dots span{display:inline-block;animation:dot 1.2s infinite;color:var(--pink)}
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,80%,100%{transform:scale(0)}40%{transform:scale(1.2)}}
+
+/* ═══════════════════════════════════════════
+   FLOATING BACKGROUND ELEMENTS
+═══════════════════════════════════════════ */
+#floats{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.fl{
+  position:absolute;top:-60px;opacity:0;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%  {transform:translateY(0) rotate(0) scale(.8);opacity:0}
+  8%  {opacity:.75}
+  90% {opacity:.5}
+  100%{transform:translateY(105vh) rotate(720deg) scale(1.1);opacity:0}
+}
+
+/* tile bg pattern */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ctext x='10' y='50' font-size='28' opacity='.033'%3E%F0%9F%8E%80%3C/text%3E%3C/svg%3E");
+  background-size:80px 80px;pointer-events:none;z-index:0;
+}
+
+/* ═══════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════ */
+.wrap{max-width:960px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:50px 20px 90px;
+  position:relative;z-index:1;
+  background:radial-gradient(ellipse 90% 55% at 50% 0%,rgba(255,107,157,.12),transparent 70%);
+}
+
+.hk-hero-face{
+  width:clamp(68px,15vw,94px);height:auto;
+  margin-bottom:18px;
+  opacity:0;
+  animation:fadeUp .7s .3s both, bob 3.5s 1.1s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+.hero-tag{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(.76rem,2.5vw,.9rem);
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--pink);margin-bottom:12px;
+  opacity:0;animation:fadeUp .7s .45s both;
+}
+.hero h1{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(2.9rem,13vw,6.8rem);
+  color:var(--red);line-height:1.05;
+  text-shadow:3px 3px 0 rgba(200,25,58,.11),6px 6px 0 rgba(200,25,58,.05);
+  opacity:0;animation:fadeUp .8s .6s both;
+}
+.hero-sub{
+  font-size:clamp(.95rem,3vw,1.2rem);
+  color:var(--soft);font-style:italic;font-weight:300;
+  margin-top:12px;max-width:480px;
+  opacity:0;animation:fadeUp .8s .8s both;
+}
+
+.bdiv{
+  display:flex;align-items:center;gap:12px;
+  margin:24px auto;
+  opacity:0;animation:fadeUp .7s 1s both;
+}
+.bdiv span{font-size:1.25rem}
+.bdiv::before,.bdiv::after{
+  content:'';flex:1;max-width:65px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--pink-light),transparent);
+}
+
+/* ── COUNTER ── */
+.ctr{
+  display:flex;gap:11px;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .8s 1.15s both;
+}
+.cbox{
+  background:rgba(255,255,255,.88);
+  border:2px solid rgba(255,179,204,.5);
+  border-radius:16px;padding:13px 16px;
+  min-width:70px;text-align:center;
+  box-shadow:0 4px 22px var(--sp);
+  position:relative;overflow:hidden;
+  backdrop-filter:blur(6px);
+}
+.cbox::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--pink-light),var(--pink),var(--pink-light));
+}
+.cnum{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(1.6rem,5vw,2.2rem);
+  color:var(--red);display:block;line-height:1;
+}
+.clbl{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:4px;display:block}
+
+.scroll-hint{
+  position:absolute;bottom:26px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--pink);
+  opacity:0;animation:fadeUp .7s 1.6s both, bounce 2.2s 2s ease-in-out infinite;
+}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ═══════════════════════════════════════════
+   CARD SECTIONS
+═══════════════════════════════════════════ */
+.card{
+  background:var(--white);
+  border-radius:26px;
+  padding:clamp(24px,5vw,42px) clamp(18px,5vw,38px);
+  margin-bottom:32px;
+  box-shadow:0 6px 36px var(--sp);
+  border:2px solid rgba(255,179,204,.22);
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,#FFB3CC,#FF6B9D,#E0185A,#FF6B9D,#FFB3CC);
+}
+.bc{position:absolute;top:13px;right:17px;font-size:1.4rem;opacity:.38;pointer-events:none}
+
+.ey{text-align:center;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--pink);font-weight:700;margin-bottom:5px}
+.stitle{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(1.65rem,5vw,2.5rem);
+  color:var(--red);text-align:center;margin-bottom:32px;
+}
+
+/* ═══════════════════════════════════════════
+   HELLO KITTY SHOWCASE
+═══════════════════════════════════════════ */
+.hk-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:6px}
+.hk-tile{
+  background:var(--pink-pale);border:2px solid rgba(255,179,204,.5);
+  border-radius:20px;padding:12px;text-align:center;flex:0 0 auto;
+  transition:transform .3s;
+}
+.hk-tile:hover{transform:scale(1.06) rotate(-2deg)}
+.hk-tile svg{display:block;margin:0 auto}
+.hk-lbl{font-family:'Fredoka One',cursive;font-size:.8rem;color:var(--pink);margin-top:9px;letter-spacing:.03em}
+
+/* ═══════════════════════════════════════════
+   TIMELINE
+═══════════════════════════════════════════ */
+.tl{position:relative}
+.tl-line{
+  position:absolute;left:50%;top:0;bottom:0;width:2px;
+  background:linear-gradient(to bottom,var(--pink-light),var(--pink),rgba(255,107,157,0));
+  transform:translateX(-50%);
+}
+.tli{
+  display:grid;grid-template-columns:1fr 34px 1fr;
+  margin-bottom:38px;
+  opacity:0;transform:translateY(24px);
+  transition:opacity .65s,transform .65s;
+}
+.tli.vis{opacity:1;transform:none}
+.tl-l{padding-right:24px;text-align:right;padding-top:4px}
+.tl-r{padding-left:24px;padding-top:4px}
+.tl-m{display:flex;flex-direction:column;align-items:center}
+.tl-dot{
+  width:15px;height:15px;border-radius:50%;
+  background:var(--pink);border:3px solid white;
+  box-shadow:0 0 0 4px rgba(255,107,157,.3);
+  margin-top:4px;flex-shrink:0;
+}
+.tlc{
+  background:var(--pink-pale);border:2px solid rgba(255,179,204,.35);
+  border-radius:17px;padding:17px 20px;
+  box-shadow:0 4px 18px var(--sp);
+}
+.tl-ico{font-size:1.4rem;margin-bottom:7px;display:block}
+.tl-h{font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--red);margin-bottom:4px}
+.tl-p{font-size:.92rem;color:var(--soft);line-height:1.65;font-style:italic}
+
+@media(max-width:600px){
+  .tl-line{left:13px}
+  .tli{grid-template-columns:26px 1fr}
+  .tl-l{display:none}
+  .tl-m{grid-column:1;grid-row:1}
+  .tl-r{grid-column:2;grid-row:1;padding-left:13px}
+}
+
+/* ═══════════════════════════════════════════
+   POLAROIDS
+═══════════════════════════════════════════ */
+.pol-grid{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+.pol{
+  background:white;padding:11px 11px 40px;
+  box-shadow:0 8px 26px rgba(0,0,0,.12);
+  border-radius:3px;width:185px;flex-shrink:0;
+  transform:rotate(var(--r,0deg));
+  opacity:0;
+  transition:opacity .65s,transform .65s;
+  border:1px solid rgba(255,107,157,.1);cursor:pointer;
+}
+.pol.vis{opacity:1;transform:rotate(var(--r,0deg))}
+.pol:hover{transform:rotate(0deg) scale(1.08) translateY(-8px)!important;box-shadow:0 20px 48px rgba(0,0,0,.17);z-index:10}
+.pol-img{
+  width:100%;height:152px;
+  background:linear-gradient(135deg,#FFE4EF,#FFD6E7);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.7rem;border-radius:2px;overflow:hidden;position:relative;
+}
+.pol-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.pol-cap{font-family:'Dancing Script',cursive;font-size:.92rem;color:var(--soft);text-align:center;margin-top:9px}
+
+/* ═══════════════════════════════════════════
+   LETTER
+═══════════════════════════════════════════ */
+.letter{
+  background:#fffcf8;
+  border:1px solid rgba(255,179,204,.26);
+  border-radius:3px;
+  padding:clamp(26px,6vw,48px) clamp(20px,6vw,50px) clamp(26px,6vw,42px);
+  box-shadow:0 2px 8px rgba(0,0,0,.04),0 14px 38px var(--sp),4px 4px 0 rgba(255,179,204,.18);
+  max-width:680px;margin:0 auto;position:relative;overflow:hidden;
+}
+.letter::before{
+  content:'';position:absolute;left:clamp(42px,8vw,66px);top:0;bottom:0;width:1px;
+  background:rgba(255,107,157,.13);
+}
+.letter::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(transparent,transparent 31px,rgba(255,107,157,.06) 31px,rgba(255,107,157,.06) 32px);
+  pointer-events:none;
+}
+.l-deco{position:absolute;top:12px;right:16px;font-size:1.7rem;opacity:.22;pointer-events:none}
+.lbody{font-size:clamp(.98rem,3vw,1.08rem);line-height:2;color:var(--text);font-style:italic;position:relative;z-index:1}
+.l-sal{font-family:'Dancing Script',cursive;font-size:clamp(1.35rem,4vw,1.7rem);color:var(--pink);margin-bottom:13px;display:block}
+.l-full{display:none}
+.l-full.open{display:block;animation:fadeUp .6s forwards}
+.l-sign{font-family:'Dancing Script',cursive;font-size:clamp(1.15rem,4vw,1.4rem);color:var(--red);text-align:right;margin-top:24px;display:block}
+
+.rev-btn{
+  display:block;margin:24px auto 0;
+  background:linear-gradient(135deg,var(--pink),var(--pink-deep));
+  color:white;border:none;
+  font-family:'Fredoka One',cursive;font-size:1.08rem;
+  letter-spacing:.04em;padding:13px 32px;
+  border-radius:50px;cursor:pointer;
+  box-shadow:0 6px 22px rgba(255,107,157,.4);
+  transition:all .3s;-webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.rev-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,107,157,.5)}
+.rev-btn:active{transform:translateY(-1px)}
+
+/* ═══════════════════════════════════════════
+   SPOTIFY
+═══════════════════════════════════════════ */
+.spo{
+  background:var(--white);border-radius:18px;padding:22px;
+  box-shadow:0 4px 20px var(--sp);
+  border:2px solid rgba(255,179,204,.26);
+}
+
+/* ═══════════════════════════════════════════
+   DREAMS
+═══════════════════════════════════════════ */
+.dr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:15px}
+.drc{
+  background:white;border:2px solid rgba(255,179,204,.28);border-radius:20px;
+  padding:24px 16px;text-align:center;
+  box-shadow:0 4px 16px var(--sp);
+  opacity:0;transform:translateY(20px);
+  transition:opacity .65s,transform .65s;
+}
+.drc.vis{opacity:1;transform:none}
+.drc:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 32px var(--sp)}
+.drc-ico{font-size:2.1rem;display:block;margin-bottom:10px}
+.drc-txt{font-size:.93rem;color:var(--soft);font-style:italic;line-height:1.6}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{
+  text-align:center;padding:56px 18px 46px;
+  position:relative;z-index:1;
+  background:radial-gradient(ellipse 80% 50% at 50% 100%,rgba(255,107,157,.1),transparent);
+}
+.ft-ico{font-size:2.8rem;display:block;margin-bottom:8px;animation:hbeat 1.5s ease-in-out infinite}
+@keyframes hbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.26)}28%{transform:scale(1)}42%{transform:scale(1.18)}}
+.ft-sig{font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,5vw,2rem);color:var(--red)}
+.ft-date{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);margin-top:7px}
+
+/* ═══════════════════════════════════════════
+   KEYFRAMES
+═══════════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:480px){
+  .cbox{padding:10px 12px;min-width:60px}
+  .cnum{font-size:1.55rem}
+  .pol{width:calc(50% - 10px);min-width:130px}
+  .pol-img{height:126px}
+  .hk-tile svg{width:86px!important;height:86px!important}
+  .dr-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:360px){
+  .ctr{gap:7px}
+  .cbox{padding:9px 9px;min-width:54px}
+  .pol{width:100%}
+  .hk-row{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ PRELOADER ═══════════════ -->
+<div id="preloader">
+  <div id="pre-bows"></div>
+
+  <svg id="hhheart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 199.91 161.77" style="overflow:visible">
+    <defs><style>.cls-1{fill:#ba2036}</style></defs>
+    <path id="rightFlap" class="cls-1" d="M170.44,5.1V106.67l-.11.1v0c10.66-10.39,19.51-21,23.75-30.41C208.79,43.6,193.72,16.05,170.44,5.1Z"/>
+    <path id="rightBotH" class="cls-1" d="M145.23,79.21l-.05,49.58c5.24-4.19,10.52-8.6,15.6-13.11V80.31C156.27,77.94,148.75,78.06,145.23,79.21Z"/>
+    <path id="rightTopH" class="cls-1" d="M160.77,1.84h0V1.62A51.93,51.93,0,0,0,145.18.07l.05,72.78c5.55-1.15,13-.65,15.55.92V1.84Z"/>
+    <g id="botMid">
+      <path id="botDimpl" class="cls-1" d="M88,114.44c0,3.12.77,6.22,4.21,7.08a7,7,0,0,0,8.43-5.26c.95-4.59-2.5-14.64-2.5-14.64S88,109,88,114.44Z"/>
+      <path id="botCenter" class="cls-1" d="M135.56,81.26c-13.2,4.92-32.31,17.5-32.31,17.5s8.66,20.67-1.07,26.88c-10.2,6.51-20.74-.32-21.29-10.33-.58-10.56,15.52-19.89,15.52-19.89L93.06,83.68C80.24,89.23,63.72,89.4,63.72,89.4v46.18h0v.32C83,150.74,99.39,161.77,99.39,161.77s16.65-10.62,36.17-25.48v0l0-55Z"/>
+    </g>
+    <g id="topMid">
+      <path id="topDimpl" class="cls-1" d="M107.88,66.65c2.22-3.24,2.58-9.25-2.4-11.31-3.73-1.54-8.24,1.08-9.38,4.21-1.43,4-1.66,8,0,15.76C96.06,75.31,103.73,72.71,107.88,66.65Z"/>
+      <path id="topCenter" class="cls-1" d="M99.45,35.73S93.86,9.69,63.7,2v.06h0V81.23A64.27,64.27,0,0,0,91,76.79C88.5,66.55,88.42,61,91,55.45c3.33-7.07,11.12-8.4,16.94-6.7,3.93,1.15,10.28,6.49,7.75,16.08-3.05,11.58-17.78,16.91-17.78,16.91l3.36,11.06a123.88,123.88,0,0,1,34.26-18.15V1.44C106.46,8.21,99.45,35.73,99.45,35.73Z"/>
+    </g>
+    <path id="leftBotH" class="cls-1" d="M54.47,88.54C44.71,88.46,40,86.25,38.9,84.72v30.95c5.07,4.43,10.34,8.8,15.57,13V88.54Z"/>
+    <path id="leftTopH" class="cls-1" d="M38.9,1.13V76.39c1.15,2,5.42,4.46,15.57,4.46V.4A52.79,52.79,0,0,0,38.9,1.13Z"/>
+    <path id="leftFlap" class="cls-1" d="M4.53,75.66c3.05,8.81,12.88,20.12,25.12,31.64V3.93C6.72,13.4-7.87,39.85,4.53,75.66Z"/>
+  </svg>
+
+  <p class="pre-label">🎀 Carregando nosso amor <span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+</div>
+
+<!-- ═══════════════ FLOATS ═══════════════ -->
+<div id="floats"></div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+
+    <img src="918bede0db5dac26006b559b747a41cf.gif" alt="">
+
+  <p class="hero-tag">🎀 uma história de amor 🎀</p>
+  <h1>200 Dias<br>de Nós</h1>
+  <p class="hero-sub">cada momento ao seu lado é o mais bonito da minha vida</p>
+
+  <div class="bdiv"><span>🎀</span><span>♡</span><span>🎀</span></div>
+
+  <div class="ctr">
+    <div class="cbox"><span class="cnum" id="c-days">200</span><span class="clbl">dias</span></div>
+    <div class="cbox"><span class="cnum" id="c-hrs">00</span><span class="clbl">horas</span></div>
+    <div class="cbox"><span class="cnum" id="c-min">00</span><span class="clbl">min</span></div>
+    <div class="cbox"><span class="cnum" id="c-sec">00</span><span class="clbl">seg</span></div>
+  </div>
+
+  <div class="scroll-hint">nossa história ↓</div>
+</section>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<div class="wrap">
+
+  <!-- ── HK SHOWCASE ── -->
+  <div class="card" style="margin-top:38px">
+    <span class="bc">🎀</span>
+    <p class="ey">Nossos filinhos & </p>
+    <h2 class="stitle"> Nós</h2>
+
+    <div class="hk-row">
+
+      <!-- HK 1 holding heart -->
+      <div class="hk-tile">
+        <img style="width: 100px;" src="Gamorinha.jpeg" alt="">
+        <p class="hk-lbl"> Gamorinha💕</p>
+      </div>
+
+      <!-- HK 2 happy stars -->
+      <div class="hk-tile">
+        <img style="width: 100px;" src="luke.jpeg" alt="">
+        <p class="hk-lbl">Luke ⭐</p>
+      </div>
+
+      <!-- HK 3 waving hearts -->
+      <div class="hk-tile">
+       <img style="width: 100px;" src="jade.jpeg" alt="">
+        <p class="hk-lbl">Jade 🎀</p>
+      </div>
+
+      <!-- HK 4 sleepy -->
+      <div class="hk-tile">
+      <img style="width: 100px;" src="Mavis.jpeg" alt="">
+        <p class="hk-lbl"> Mavis 💕</p>
+      </div>
+
+      <!-- HK 5 flower crown -->
+      <div class="hk-tile">
+       <img style="width: 100px;" src="morgana.jpeg" alt="">
+        <p class="hk-lbl"> morgana ⭐</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── TIMELINE ── -->
+  <div class="card">
+    <span class="bc">🎀</span>
+    <p class="ey">✨ o começo de tudo ✨</p>
+    <h2 class="stitle">Nossa História</h2>
+    <div class="tl">
+      <div class="tl-line"></div>
+      <div class="tli">
+        <div class="tl-l"><div class="tlc"><span class="tl-ico"></span><h3 class="tl-h">Quando tudo começou</h3><p class="tl-p"> E foi aqui que eu realemnte tive esperança para poder amar denovo alguem, quando eu percebi que o que eu sentia era amor</p></div></div>
+        <div class="tl-m"><div class="tl-dot"></div></div>
+        <div class="tl-r"></div>
+      </div>
+      <div class="tli">
+        <div class="tl-l"></div>
+        <div class="tl-m"><div class="tl-dot"></div></div>
+        <div class="tl-r"><div class="tlc"><span class="tl-ico"></span><h3 class="tl-h">O primeiro encontro</h3><p class="tl-p">Apesar de ter sido em um lugar comum... foi a primeira vez que eu realmente pude a sentir</p></div></div>
+      </div>
+      <div class="tli">
+        <div class="tl-l"><div class="tlc"><span class="tl-ico"></span><h3 class="tl-h">100 dias de felicidade</h3><p class="tl-p">Cem dias de risadas, momentos e conversas incriveis que eu tive contigo</p></div></div>
+        <div class="tl-m"><div class="tl-dot"></div></div>
+        <div class="tl-r"></div>
+      </div>
+      <div class="tli">
+        <div class="tl-l"></div>
+        <div class="tl-m"><div class="tl-dot"></div></div>
+        <div class="tl-r"><div class="tlc"><span class="tl-ico"></span><h3 class="tl-h">200 dias de amor</h3><p class="tl-p">E hoje celerbamos nossos 200 dias juntos, espero que esses 200 dias sejam até nossa eternidade.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── GALLERY ── -->
+  <div class="card">
+    <span class="bc">🎀</span>
+    <p class="ey">📸 memórias guardadas 📸</p>
+    <h2 class="stitle">Nossos Momentos</h2>
+    <div class="pol-grid">
+      <div class="pol" style="--r:-3.5deg"><div class="pol-img"><img src="primeiroBeijo.jpeg" alt=""></div><p class="pol-cap">nosso primeiro beijo</p></div>
+      <div class="pol" style="--r:2.5deg"><div class="pol-img"> <img style="width: 163px;" src="meuamor.jpeg" alt=""></div><p class="pol-cap">Meu amor</p></div>
+      <div class="pol" style="--r:-2.2deg"><div class="pol-img"><img src="Melhor restaurante.webp" alt=""></div><p class="pol-cap">jantando juntos</p></div>
+      <div class="pol" style="--r:3deg"><div class="pol-img"><img style="width: 160px;" src="eu i ela.jpeg" alt=""></div><p class="pol-cap"></p></div>
+      <div class="pol" style="--r:-1.8deg"><div class="pol-img"><img src="anonovo.webp" alt=""></div><p class="pol-cap">Nosso primeiro ano novo</p></div>
+    </div>
+   
+  </div>
+
+  <!-- ── LETTER ── -->
+  <div class="card">
+    <span class="bc">🎀</span>
+    <p class="ey">💌 do meu coração pra você 💌</p>
+    <h2 class="stitle">Uma Carta</h2>
+    <div class="letter">
+      <span class="l-deco">🎀</span>
+      <div class="lbody">
+        <span class="l-sal">Meu amor,</span>
+        Esses 200 dias foram a coisa mais bonita que já me aconteceu. Cada mensagem de bom dia, cada risada, cada silêncio confortável ao seu lado — tudo isso me lembrou todos os dias do quanto tenho sorte em te ter...
+        <span class="l-full" id="fullLetter">
+          <br><br>Quando penso em como tudo começou, fico impressionado com o quanto a gente cresceu junto. Você chegou de um jeito que mudou tudo — com sua leveza, seu jeito único de ver o mundo, e aquele sorriso que nunca deixa de me surpreender.<br><br>
+          Nesses 200 dias aprendi que amor de verdade não é perfeição — é querer estar perto mesmo quando as coisas não estão fáceis. É escolher você todos os dias, de manhã, de tarde, de noite. E eu te escolho sem hesitar.<br><br>
+          Obrigado por cada momento. Por cada conversa que durou mais do que o combinado, por cada plano que a gente foi fazendo junto, por ser exatamente quem você é.<br><br>
+          Que venham mais 200 dias — e depois mais, e depois mais. 
+        </span>
+        <span class="l-sign">Com todo meu amor, sempre <br><span style="font-size:.98rem;color:var(--soft)">[Seu Nome]</span></span>
+      </div>
+    </div>
+    <button class="rev-btn" id="revBtn">🎀 Ler a carta completa</button>
+  </div>
+
+  <!-- ── SPOTIFY ── -->
+  <div class="card">
+
+    <div class="spo">
+     <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1UNEuG9DYOWiikf00ayr52?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen=""  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+     
+    </div>
+  </div>
+
+  <!-- ── DREAMS ── -->
+  <div class="card">
+    <span class="bc">🎀</span>
+    <p class="ey">✨ o que vem pela frente ✨</p>
+    <h2 class="stitle">Sonhos para o Futuro</h2>
+    <div class="dr-grid">
+      <div class="drc"><span class="drc-ico"></span><p class="drc-txt">Viajar juntos e ver o mundo com os seus olhos</p></div>
+      <div class="drc"><span class="drc-ico"></span><p class="drc-txt">Construir um lar cheio das nossas histórias</p></div>
+      <div class="drc"><span class="drc-ico"></span><p class="drc-txt">Crescer juntos e se apoiar a cada desafio</p></div>
+      <div class="drc"><span class="drc-ico"></span><p class="drc-txt">Celebrar muito mais marcos como esse</p></div>
+     
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <span class="ft-ico">🎀</span>
+  <p class="ft-sig">200 dias · e uma vida inteira pela frente</p>
+  <p class="ft-date">Com amor · <span id="today"></span></p>
+</footer>
+
+<!-- GSAP v2 from CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/TweenMax.min.js"></script>
+<script>
+/* ── PRELOADER BOWS ── */
+var prbows=document.getElementById('pre-bows');
+['🎀','💕','🌸','✨','💖'].forEach(function(em,i){
+  for(var j=0;j<3;j++){
+    var b=document.createElement('div');b.className='pf';b.textContent=em;
+    b.style.cssText='left:'+(Math.random()*100)+'%;font-size:'+(12+Math.random()*10)+'px;animation-duration:'+(7+Math.random()*8)+'s;animation-delay:'+(Math.random()*7)+'s;';
+    prbows.appendChild(b);
+  }
+});
+
+/* ── HEART ANIMATION ── */
+var tl=new TimelineMax({onComplete:function(){
+  TweenMax.delayedCall(.85,function(){
+    document.getElementById('preloader').classList.add('out');
+  });
+}});
+tl.add('b');
+tl.from(document.getElementById('leftFlap'), .85,{x:-200,ease:Power2.easeOut},'b')
+  .from(document.getElementById('rightFlap'),.85,{x:200, ease:Power2.easeOut},'b')
+  .from(document.getElementById('leftTopH'), .85,{y:-200,ease:Power2.easeOut},'b+=.5')
+  .from(document.getElementById('rightTopH'),.85,{y:-200,ease:Power2.easeOut},'b+=.5')
+  .from(document.getElementById('leftBotH'), .85,{y:200, ease:Power2.easeOut},'b+=.5')
+  .from(document.getElementById('rightBotH'),.85,{y:200, ease:Power2.easeOut},'b+=.5')
+  .from(document.getElementById('topMid'),   .85,{y:-200,ease:Power2.easeOut},'b+=.75')
+  .from(document.getElementById('botMid'),   .85,{y:200, ease:Power2.easeOut},'b+=.75');
+
+/* ── FLOATING BG ELEMENTS ── */
+var fc=document.getElementById('floats');
+['🎀','💕','🌸','✨','💗','♡','🌷','💖'].forEach(function(em){
+  for(var j=0;j<3;j++){
+    var f=document.createElement('div');f.className='fl';f.textContent=em;
+    f.style.cssText='left:'+(Math.random()*100)+'%;font-size:'+(12+Math.random()*12)+'px;animation-duration:'+(9+Math.random()*10)+'s;animation-delay:'+(Math.random()*13)+'s;';
+    fc.appendChild(f);
+  }
+});
+
+/* ── COUNTER ── */
+
+var start=new Date(2025,8,28);
+function tick(){
+  var d=Math.floor((Date.now()-start)/1000);
+  if(d<0)d=0;
+  document.getElementById('c-days').textContent=Math.floor(d/86400);
+  document.getElementById('c-hrs').textContent=String(Math.floor((d%86400)/3600)).padStart(2,'0');
+  document.getElementById('c-min').textContent=String(Math.floor((d%3600)/60)).padStart(2,'0');
+  document.getElementById('c-sec').textContent=String(d%60).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+
+/* ── DATE ── */
+document.getElementById('today').textContent=new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+
+/* ── SCROLL REVEAL ── */
+var obs=new IntersectionObserver(function(en){
+  en.forEach(function(e,i){if(e.isIntersecting)setTimeout(function(){e.target.classList.add('vis')},i*70)});
+},{threshold:.1});
+document.querySelectorAll('.tli,.pol,.drc').forEach(function(el){obs.observe(el);});
+
+/* ── LETTER ── */
+document.getElementById('revBtn').addEventListener('click',function(){
+  var f=document.getElementById('fullLetter');
+  f.classList.toggle('open');
+  this.textContent=f.classList.contains('open')?'🎀 Esconder a carta':'🎀 Ler a carta completa';
+});
+</script>
+</body>
+</html>
